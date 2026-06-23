@@ -11,7 +11,7 @@
 - 自动同步可以关闭通知，避免频繁弹窗。
 - “更多”里提供强制覆盖远程、强制拉取覆盖本地、详细日志、清空日志、手动 Git 命令。
 - 启动时检测系统 Git 是否可用。
-- 支持 Cloudflare Workers 授权：手机号 + 授权码验证通过后才允许同步。
+- 支持 Cloudflare Workers 授权：手机号 + 授权码验证通过后才允许同步，目前处于测试阶段。
 - 支持移动端 `isomorphic-git` 技术验证：不调用系统 Git，执行 `init` 和 `statusMatrix`。
 
 当前版本已经允许移动端加载，`manifest.json` 里设置了：
@@ -20,36 +20,6 @@
 "isDesktopOnly": false
 ```
 
-也就是说：Windows/macOS 桌面端继续调用系统 Git；iOS/iPadOS/Android 当前先提供 `isomorphic-git` 技术验证，完整移动端 push/pull 后续继续做。
-
-## 开发运行
-
-安装依赖：
-
-```powershell
-cd C:\Users\32539\Documents\Codex\Git\obsidian_git_sync_plugin
-npm.cmd install
-```
-
-构建：
-
-```powershell
-npm.cmd run build
-```
-
-构建成功后，插件目录里会出现：
-
-```text
-main.js
-manifest.json
-styles.css
-```
-
-同时会生成一个可直接复制的目录：
-
-```text
-dist\simple-git-sync
-```
 
 ## 安装到 Obsidian 测试
 
@@ -73,18 +43,12 @@ manifest.json
 styles.css
 ```
 
-也可以直接把整个目录复制过去：
-
-```text
-C:\Users\32539\Documents\Codex\Git\obsidian_git_sync_plugin\dist\simple-git-sync
-```
-
 然后在 Obsidian 里：
 
 1. 打开 Settings。
 2. 进入 Community plugins。
 3. 关闭 Safe mode / Restricted mode。
-4. 启用 Simple Git Sync。
+4. 启用 GoodSync。
 5. 在插件设置里填写手机号和授权码。
 6. 点击“验证授权”。
 7. 在插件设置里填写远程仓库 URL。
@@ -121,25 +85,6 @@ https://simple-git-sync-license.goodsync.workers.dev
 - 自动同步时显示通知：默认关闭，避免频繁弹窗；状态栏和详细日志仍会更新。
 
 为了避免 Git 操作重叠，插件会跳过正在执行中的重复同步。
-
-## 移动端技术验证
-
-在插件设置里点击：
-
-```text
-更多 -> iOS/iPadOS Git 技术验证 -> 运行验证
-```
-
-它会在当前 Vault 里使用 `isomorphic-git` 执行：
-
-```text
-git.init(defaultBranch = master)
-git.setConfig(user.name = 1)
-git.setConfig(user.email = 1)
-git.statusMatrix()
-```
-
-如果成功，说明移动端插件可以通过 Obsidian adapter 写入 `.git` 并扫描仓库状态。
 
 ## 当前限制
 

@@ -7879,27 +7879,24 @@ var SimpleGitSyncSettingTab = class extends import_obsidian.PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "Simple Git Sync" });
-    containerEl.createEl("p", {
-      text: "\u5F53\u524D\u539F\u578B\u9002\u914D Windows/macOS \u684C\u9762\u7AEF\uFF0C\u901A\u8FC7\u7CFB\u7EDF Git \u6267\u884C\u540C\u6B65\u3002\u79FB\u52A8\u7AEF\u7248\u672C\u540E\u7EED\u9700\u8981 isomorphic-git\u3002"
-    });
+    containerEl.createEl("h2", { text: "GoodSync" });
     containerEl.createEl("h3", { text: "\u6388\u6743" });
-    new import_obsidian.Setting(containerEl).setName("\u6388\u6743\u670D\u52A1\u5668").setDesc("\u9ED8\u8BA4\u4F7F\u7528\u4F60\u5DF2\u7ECF\u90E8\u7F72\u7684 Cloudflare Workers \u6388\u6743\u670D\u52A1\u3002").addText((text) => {
+    new import_obsidian.Setting(containerEl).setName("\u6388\u6743\u670D\u52A1\u5668").setDesc("\u9ED8\u8BA4\u4F7F\u7528\u4F60\u5DF2\u7ECF\u90E8\u7F72\u7684 Cloudflare Workers \u6388\u6743\u670D\u52A1").addText((text) => {
       text.setPlaceholder(DEFAULT_LICENSE_SERVER_URL).setValue(this.plugin.settings.licenseServerUrl).onChange(async (value) => {
         this.plugin.settings.licenseServerUrl = value.trim() || DEFAULT_LICENSE_SERVER_URL;
         this.plugin.settings.licenseOk = false;
         await this.plugin.savePluginSettings();
       });
     });
-    new import_obsidian.Setting(containerEl).setName("\u624B\u673A\u53F7").setDesc("\u9700\u8981\u5148\u5728\u6388\u6743\u670D\u52A1\u5668\u540E\u53F0\u767B\u8BB0\u3002").addText((text) => {
-      text.setPlaceholder("13800138000").setValue(this.plugin.settings.phone).onChange(async (value) => {
+    new import_obsidian.Setting(containerEl).setName("\u624B\u673A\u53F7").setDesc("\u9700\u8981\u5148\u5728\u6388\u6743\u670D\u52A1\u5668\u540E\u53F0\u767B\u8BB0").addText((text) => {
+      text.setPlaceholder("\u8BF7\u8F93\u5165\u60A8\u7684\u7535\u8BDD\u53F7\u7801").setValue(this.plugin.settings.phone).onChange(async (value) => {
         this.plugin.settings.phone = value.trim();
         this.plugin.settings.licenseOk = false;
         await this.plugin.savePluginSettings();
       });
     });
-    new import_obsidian.Setting(containerEl).setName("\u6388\u6743\u7801").setDesc("\u7531\u4F60\u53D1\u7ED9\u7528\u6237\uFF0C\u4F8B\u5982 ABCD-1234\u3002").addText((text) => {
-      text.setPlaceholder("ABCD-1234").setValue(this.plugin.settings.licenseCode).onChange(async (value) => {
+    new import_obsidian.Setting(containerEl).setName("\u6388\u6743\u7801").addText((text) => {
+      text.setPlaceholder("\u8BF7\u8F93\u5165\u6388\u6743\u7801").setValue(this.plugin.settings.licenseCode).onChange(async (value) => {
         this.plugin.settings.licenseCode = value.trim();
         this.plugin.settings.licenseOk = false;
         await this.plugin.savePluginSettings();
@@ -7911,12 +7908,12 @@ var SimpleGitSyncSettingTab = class extends import_obsidian.PluginSettingTab {
         this.display();
       });
     });
-    new import_obsidian.Setting(containerEl).setName("\u8BBE\u5907 ID").setDesc("\u7528\u4E8E\u9650\u5236\u540C\u4E00\u4E2A\u6388\u6743\u6700\u591A\u7ED1\u5B9A\u51E0\u53F0\u8BBE\u5907\u3002").addText((text) => {
+    new import_obsidian.Setting(containerEl).setName("\u8BBE\u5907 ID").setDesc("\u7528\u4E8E\u9650\u5236\u540C\u4E00\u4E2A\u6388\u6743\u6700\u591A\u7ED1\u5B9A\u51E0\u53F0\u8BBE\u5907").addText((text) => {
       text.setValue(this.plugin.settings.deviceId);
       text.inputEl.disabled = true;
     });
     containerEl.createEl("h3", { text: "\u4ED3\u5E93\u8BBE\u7F6E" });
-    new import_obsidian.Setting(containerEl).setName("\u8FDC\u7A0B\u4ED3\u5E93 URL").setDesc("\u4F8B\u5982 GitHub/Gitee/GitLab \u4ED3\u5E93\u5730\u5740\u3002").addText((text) => {
+    new import_obsidian.Setting(containerEl).setName("\u8FDC\u7A0B\u4ED3\u5E93 URL").setDesc("\u4F8B\u5982 GitHub/Gitee/GitLab \u4ED3\u5E93\u5730\u5740").addText((text) => {
       text.setPlaceholder("https://github.com/user/repo.git").setValue(this.plugin.settings.remoteUrl).onChange(async (value) => {
         this.plugin.settings.remoteUrl = value.trim();
         await this.plugin.savePluginSettings();
@@ -7926,13 +7923,13 @@ var SimpleGitSyncSettingTab = class extends import_obsidian.PluginSettingTab {
       button.setButtonText("\u91CD\u65B0\u68C0\u6D4B Git").onClick(() => void this.plugin.checkGitOnStartup());
     });
     containerEl.createEl("h3", { text: "\u81EA\u52A8\u540C\u6B65" });
-    new import_obsidian.Setting(containerEl).setName("\u6253\u5F00 Obsidian \u65F6\u81EA\u52A8\u540C\u6B65\u4E00\u6B21").setDesc("\u63D2\u4EF6\u542F\u52A8\u5E76\u68C0\u6D4B\u5230 Git \u540E\uFF0C\u4F1A\u81EA\u52A8\u6267\u884C\u4E00\u6B21\u4E00\u952E\u540C\u6B65\u3002").addToggle((toggle) => {
+    new import_obsidian.Setting(containerEl).setName("\u6253\u5F00 Obsidian \u65F6\u81EA\u52A8\u540C\u6B65\u4E00\u6B21").setDesc("\u63D2\u4EF6\u542F\u52A8\u5E76\u68C0\u6D4B\u5230 Git \u540E\uFF0C\u4F1A\u81EA\u52A8\u6267\u884C\u4E00\u6B21\u4E00\u952E\u540C\u6B65").addToggle((toggle) => {
       toggle.setValue(this.plugin.settings.syncOnStartup).onChange(async (value) => {
         this.plugin.settings.syncOnStartup = value;
         await this.plugin.savePluginSettings();
       });
     });
-    new import_obsidian.Setting(containerEl).setName("\u81EA\u52A8\u540C\u6B65").setDesc("\u5F00\u542F\u540E\u4F1A\u6309\u8BBE\u5B9A\u95F4\u9694\u81EA\u52A8\u6267\u884C\u4E00\u952E\u540C\u6B65\u3002").addToggle((toggle) => {
+    new import_obsidian.Setting(containerEl).setName("\u81EA\u52A8\u540C\u6B65").setDesc("\u5F00\u542F\u540E\u4F1A\u6309\u8BBE\u5B9A\u95F4\u9694\u81EA\u52A8\u6267\u884C\u4E00\u952E\u540C\u6B65").addToggle((toggle) => {
       toggle.setValue(this.plugin.settings.autoSyncEnabled).onChange(async (value) => {
         this.plugin.settings.autoSyncEnabled = value;
         await this.plugin.savePluginSettings();
@@ -7940,7 +7937,7 @@ var SimpleGitSyncSettingTab = class extends import_obsidian.PluginSettingTab {
         this.display();
       });
     });
-    new import_obsidian.Setting(containerEl).setName("\u540C\u6B65\u95F4\u9694").setDesc("\u6700\u5C0F\u5355\u4F4D\u662F 10 \u79D2\u3002\u8F93\u5165 1 \u8868\u793A 10 \u79D2\uFF0C\u8F93\u5165 6 \u8868\u793A 60 \u79D2\u3002").addText((text) => {
+    new import_obsidian.Setting(containerEl).setName("\u540C\u6B65\u95F4\u9694").setDesc("\u6700\u5C0F\u5355\u4F4D\u662F 10 \u79D2\u3002\u8F93\u5165 1 \u8868\u793A 10 \u79D2\uFF0C\u8F93\u5165 6 \u8868\u793A 60 \u79D2").addText((text) => {
       text.inputEl.type = "number";
       text.inputEl.min = "1";
       text.setPlaceholder("6").setValue(String(this.plugin.settings.autoSyncIntervalUnits || 6)).onChange(async (value) => {
@@ -7950,26 +7947,26 @@ var SimpleGitSyncSettingTab = class extends import_obsidian.PluginSettingTab {
         this.plugin.rescheduleAutoSync();
       });
     });
-    new import_obsidian.Setting(containerEl).setName("\u81EA\u52A8\u540C\u6B65\u65F6\u663E\u793A\u901A\u77E5").setDesc("\u5173\u95ED\u540E\uFF0C\u81EA\u52A8\u540C\u6B65\u4E0D\u4F1A\u4E00\u76F4\u5F39\u51FA\u6210\u529F/\u5931\u8D25\u63D0\u793A\uFF0C\u4F46\u72B6\u6001\u680F\u548C\u8BE6\u7EC6\u65E5\u5FD7\u4ECD\u4F1A\u66F4\u65B0\u3002").addToggle((toggle) => {
+    new import_obsidian.Setting(containerEl).setName("\u81EA\u52A8\u540C\u6B65\u65F6\u663E\u793A\u901A\u77E5").setDesc("\u5173\u95ED\u540E\uFF0C\u81EA\u52A8\u540C\u6B65\u4E0D\u4F1A\u4E00\u76F4\u5F39\u51FA\u6210\u529F/\u5931\u8D25\u63D0\u793A\uFF0C\u4F46\u72B6\u6001\u680F\u548C\u8BE6\u7EC6\u65E5\u5FD7\u4ECD\u4F1A\u66F4\u65B0").addToggle((toggle) => {
       toggle.setValue(this.plugin.settings.showAutoSyncNotice).onChange(async (value) => {
         this.plugin.settings.showAutoSyncNotice = value;
         await this.plugin.savePluginSettings();
       });
     });
     containerEl.createEl("h3", { text: "\u5E38\u7528\u64CD\u4F5C" });
-    new import_obsidian.Setting(containerEl).setName("\u521D\u59CB\u5316\u4ED3\u5E93").setDesc("\u56FA\u5B9A\u4F7F\u7528 master \u5206\u652F\uFF0C\u5E76\u81EA\u52A8\u914D\u7F6E Git \u7528\u6237\u540D\u548C\u90AE\u7BB1\u4E3A 1\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("\u521D\u59CB\u5316\u4ED3\u5E93").addButton((button) => {
       button.setButtonText("\u521D\u59CB\u5316\u4ED3\u5E93").onClick(() => void this.plugin.initRepository());
     });
-    new import_obsidian.Setting(containerEl).setName("Pull \u62C9\u53D6").setDesc("\u4ECE\u8FDC\u7A0B master \u62C9\u53D6\u66F4\u65B0\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("Pull \u62C9\u53D6").setDesc("\u4ECE\u8FDC\u7A0B master \u62C9\u53D6\u66F4\u65B0").addButton((button) => {
       button.setButtonText("Pull \u62C9\u53D6").onClick(() => void this.plugin.pullChanges());
     });
-    new import_obsidian.Setting(containerEl).setName("Commit + Push \u63A8\u9001").setDesc("\u63D0\u4EA4\u5F53\u524D Vault \u6539\u52A8\u5E76\u63A8\u9001\u5230\u8FDC\u7A0B master\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("Commit + Push \u63A8\u9001").setDesc("\u63D0\u4EA4\u5F53\u524D Vault \u6539\u52A8\u5E76\u63A8\u9001\u5230\u8FDC\u7A0B master").addButton((button) => {
       button.setButtonText("\u63A8\u9001").onClick(() => void this.plugin.commitAndPush());
     });
-    new import_obsidian.Setting(containerEl).setName("\u4E00\u952E\u540C\u6B65").setDesc("\u5148 pull\uFF0C\u518D commit + push\u3002\u5DE6\u4FA7 Ribbon \u56FE\u6807\u9ED8\u8BA4\u4E5F\u6267\u884C\u8FD9\u4E2A\u64CD\u4F5C\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("\u4E00\u952E\u540C\u6B65").addButton((button) => {
       button.setCta().setButtonText("\u4E00\u952E\u540C\u6B65").onClick(() => void this.plugin.syncRepository());
     });
-    new import_obsidian.Setting(containerEl).setName("\u66F4\u591A").setDesc("\u663E\u793A\u6216\u9690\u85CF\u5371\u9669\u64CD\u4F5C\u548C\u8BE6\u7EC6\u65E5\u5FD7\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("\u66F4\u591A").addButton((button) => {
       button.setButtonText(this.plugin.settings.showAdvanced ? "\u6536\u8D77" : "\u66F4\u591A").onClick(async () => {
         this.plugin.settings.showAdvanced = !this.plugin.settings.showAdvanced;
         await this.plugin.savePluginSettings();
@@ -7982,25 +7979,25 @@ var SimpleGitSyncSettingTab = class extends import_obsidian.PluginSettingTab {
   }
   displayAdvanced(containerEl) {
     containerEl.createEl("h3", { text: "\u66F4\u591A\u64CD\u4F5C" });
-    new import_obsidian.Setting(containerEl).setName("iOS/iPadOS Git \u6280\u672F\u9A8C\u8BC1").setDesc("\u4F7F\u7528 isomorphic-git \u5728\u5F53\u524D Vault \u5185\u6267\u884C init/statusMatrix\uFF0C\u4E0D\u8C03\u7528\u7CFB\u7EDF Git\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("iOS/iPadOS Git \u6280\u672F\u9A8C\u8BC1").addButton((button) => {
       button.setButtonText("\u8FD0\u884C\u9A8C\u8BC1").onClick(() => void this.plugin.runIsomorphicGitProbe());
     });
-    new import_obsidian.Setting(containerEl).setName("\u5F3A\u5236\u8986\u76D6\u8FDC\u7A0B\u4ED3\u5E93").setDesc("\u4EE5\u5F53\u524D\u8BBE\u5907\u6587\u4EF6\u4E3A\u51C6\uFF0C\u5F3A\u5236\u8986\u76D6\u8FDC\u7A0B master\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("\u5F3A\u5236\u8986\u76D6\u8FDC\u7A0B\u4ED3\u5E93").setDesc("\u5F3A\u5236\u8986\u76D6\u8FDC\u7A0B master").addButton((button) => {
       button.setWarning().setButtonText("\u8986\u76D6\u8FDC\u7A0B").onClick(() => void this.plugin.forcePushRemote());
     });
-    new import_obsidian.Setting(containerEl).setName("\u5F3A\u5236\u62C9\u53D6\u8986\u76D6\u672C\u5730").setDesc("\u4EE5\u8FDC\u7A0B master \u4E3A\u51C6\uFF0C\u4E22\u5F03\u5F53\u524D\u8BBE\u5907\u672A\u63D0\u4EA4\u6539\u52A8\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("\u5F3A\u5236\u62C9\u53D6\u8986\u76D6\u672C\u5730").setDesc("\u4EE5\u8FDC\u7A0B master \u4E3A\u51C6\uFF0C\u8986\u76D6\u672C\u5730\u6587\u4EF6").addButton((button) => {
       button.setWarning().setButtonText("\u8986\u76D6\u672C\u5730").onClick(() => void this.plugin.forcePullOverwriteLocal());
     });
-    new import_obsidian.Setting(containerEl).setName("\u67E5\u770B\u8BE6\u7EC6\u65E5\u5FD7").setDesc("\u67E5\u770B\u63D2\u4EF6\u6267\u884C\u8FC7\u7684\u5B8C\u6574 Git \u547D\u4EE4\u548C\u8F93\u51FA\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("\u67E5\u770B\u8BE6\u7EC6\u65E5\u5FD7").setDesc("\u67E5\u770B\u63D2\u4EF6\u6267\u884C\u8FC7\u7684\u5B8C\u6574 Git \u547D\u4EE4\u548C\u8F93\u51FA").addButton((button) => {
       button.setButtonText("\u67E5\u770B\u8BE6\u7EC6\u65E5\u5FD7").onClick(() => this.plugin.showDetails());
     });
-    new import_obsidian.Setting(containerEl).setName("\u6E05\u7A7A\u65E5\u5FD7").setDesc("\u6E05\u7A7A\u5F53\u524D\u4F1A\u8BDD\u91CC\u7684\u8BE6\u7EC6\u65E5\u5FD7\u3002").addButton((button) => {
+    new import_obsidian.Setting(containerEl).setName("\u6E05\u7A7A\u65E5\u5FD7").setDesc("\u6E05\u7A7A\u5F53\u524D\u4F1A\u8BDD\u91CC\u7684\u8BE6\u7EC6\u65E5\u5FD7").addButton((button) => {
       button.setButtonText("\u6E05\u7A7A\u65E5\u5FD7").onClick(() => {
         this.plugin.details = [];
         new import_obsidian.Notice("\u8BE6\u7EC6\u65E5\u5FD7\u5DF2\u6E05\u7A7A");
       });
     });
-    new import_obsidian.Setting(containerEl).setName("\u624B\u52A8 Git \u547D\u4EE4").setDesc("\u5F53\u524D\u539F\u578B\u53EA\u5141\u8BB8\u624B\u52A8\u6267\u884C git \u5F00\u5934\u7684\u547D\u4EE4\uFF0C\u4F8B\u5982 git status\u3002").addText((text) => {
+    new import_obsidian.Setting(containerEl).setName("\u624B\u52A8 Git \u547D\u4EE4").setDesc("\u5F53\u524D\u539F\u578B\u53EA\u5141\u8BB8\u624B\u52A8\u6267\u884C git \u5F00\u5934\u7684\u547D\u4EE4\uFF0C\u4F8B\u5982 git status").addText((text) => {
       text.setPlaceholder("git status").setValue(this.plugin.settings.commandText).onChange(async (value) => {
         this.plugin.settings.commandText = value;
         await this.plugin.savePluginSettings();
