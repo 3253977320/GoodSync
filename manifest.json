@@ -1,0 +1,10 @@
+{
+  "id": "GoodSync",
+  "name": "GoodSync",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "A simple Git sync helper for Obsidian vaults.",
+  "author": "Codex Prototype",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
